@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Mastery - Exponents, Identities, Isolation & Quadratics | Dr. Ashraf Elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f5f7fa; color: #333; line-height: 1.6; padding: 20px; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+        .header { grid-column: 1 / -1; background: linear-gradient(135deg, #8B0000, #B22222, #DC143C); color: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(139, 0, 0, 0.2); margin-bottom: 20px; text-align: center; position: relative; overflow: hidden; }
+        .header::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%); transform: rotate(30deg); animation: shine 3s infinite linear; }
+        @keyframes shine { 0% { transform: rotate(30deg) translateX(-100%); } 100% { transform: rotate(30deg) translateX(100%); } }
+        .main-title { font-size: 2.8rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); position: relative; z-index: 1; }
+        .subtitle { font-size: 1.4rem; font-weight: 300; margin-bottom: 15px; opacity: 0.9; position: relative; z-index: 1; }
+        .instructors { font-size: 1rem; background: rgba(0, 0, 0, 0.2); padding: 10px 20px; border-radius: 20px; display: inline-block; position: relative; z-index: 1; margin-top: 10px; }
+        .timer-container { background: rgba(0, 0, 0, 0.3); padding: 12px 25px; border-radius: 50px; display: inline-flex; align-items: center; gap: 12px; font-weight: bold; font-size: 1.5rem; margin-top: 15px; position: relative; z-index: 1; border: 2px solid rgba(255, 255, 255, 0.2); }
+        .timer-container.warning { background: rgba(255, 165, 0, 0.3); border-color: rgba(255, 165, 0, 0.5); color: #FFD700; }
+        .timer-container.danger { background: rgba(255, 0, 0, 0.3); border-color: rgba(255, 0, 0, 0.5); color: #FF6666; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+        .exam-section { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); margin-bottom: 20px; border-top: 5px solid #8B0000; }
+        .section-title { color: #8B0000; border-bottom: 2px solid #eaeaea; padding-bottom: 10px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
+        .question { margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eaeaea; }
+        .question:last-child { border-bottom: none; }
+        .question-number { display: inline-block; background: #8B0000; color: white; width: 36px; height: 36px; border-radius: 50%; text-align: center; line-height: 36px; margin-right: 15px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 4px rgba(139, 0, 0, 0.3); }
+        .question-text { font-size: 1.1rem; margin: 15px 0; line-height: 1.8; }
+        .options { margin: 25px 0; }
+        .option { margin: 12px 0; padding: 14px 18px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 1.05rem; }
+        .option:hover { background: #f9f9f9; border-color: #8B0000; transform: translateX(5px); }
+        .option.selected { background: #ffeaea; border-color: #8B0000; font-weight: bold; box-shadow: 0 2px 8px rgba(139, 0, 0, 0.1); }
+        .option.correct { background: #e7f7e7; border-color: #27ae60; box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1); }
+        .option.incorrect { background: #fdeaea; border-color: #e74c3c; box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1); }
+        .sidebar { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); height: fit-content; position: sticky; top: 20px; border-top: 5px solid #8B0000; }
+        .question-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 20px 0; }
+        .nav-btn { width: 42px; height: 42px; border-radius: 8px; border: 2px solid #eaeaea; background: white; cursor: pointer; font-weight: bold; transition: all 0.3s; font-size: 1rem; }
+        .nav-btn:hover { background: #ffeaea; border-color: #8B0000; transform: scale(1.05); }
+        .nav-btn.active { background: #8B0000; color: white; border-color: #8B0000; transform: scale(1.1); }
+        .nav-btn.answered { background: #ffeaea; border-color: #8B0000; }
+        .exam-controls { margin-top: 25px; display: flex; flex-direction: column; gap: 15px; }
+        .control-btn { padding: 14px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; transition: all 0.3s; font-size: 1.1rem; }
+        .submit-btn { background: linear-gradient(to right, #27ae60, #219653); color: white; box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3); }
+        .submit-btn:hover { background: linear-gradient(to right, #219653, #1e8449); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4); }
+        .download-btn { background: linear-gradient(to right, #3498db, #2980b9); color: white; box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3); }
+        .download-btn:hover { background: linear-gradient(to right, #2980b9, #2573a7); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4); }
+        .results-panel { background: #f8f9fa; border-radius: 8px; padding: 20px; margin-top: 20px; border-left: 4px solid #8B0000; }
+        .score-display { font-size: 1.3rem; font-weight: bold; color: #8B0000; margin: 10px 0; }
+        .progress-bar { height: 12px; background: #eaeaea; border-radius: 6px; margin: 15px 0; overflow: hidden; }
+        .progress { height: 100%; background: linear-gradient(to right, #8B0000, #B22222); width: 0%; transition: width 0.5s; }
+        .footer { grid-column: 1 / -1; text-align: center; margin-top: 30px; color: #777; font-size: 0.9rem; padding-top: 20px; border-top: 1px solid #ddd; }
+        .test-instructions { background-color: #fff5f5; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #8B0000; font-size: 0.95rem; }
+        .difficulty-badge { display: inline-block; background: #8B0000; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; margin-left: 10px; vertical-align: middle; }
+        @media (max-width: 992px) { .container { grid-template-columns: 1fr; } .sidebar { position: static; } .main-title { font-size: 2.2rem; } .subtitle { font-size: 1.2rem; } }
+        .empire-logo { font-size: 1.2rem; color: #FFD700; margin-right: 10px; }
+        .instructor-name { font-weight: bold; color: #FFD700; }
+        .math-format { font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.15rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title"><i class="fas fa-crown empire-logo"></i> ALGEBRA MASTERY</div>
+        <div class="subtitle">Exponents · Identities · Isolation · Quadratics</div>
+        <div class="instructors"><strong>Prepared by:</strong> <span class="instructor-name">Dr. Ashraf Elsaqa</span></div>
+        <div class="timer-container" id="timer"><i class="fas fa-clock"></i><span id="time-display">60:00</span></div>
+    </div>
+    <div class="exam-content">
+        <div class="exam-section">
+            <div class="section-title"><h2>Comprehensive Algebra Challenge</h2><span id="answered-count">0/20 answered</span></div>
+            <div class="test-instructions"><i class="fas fa-info-circle"></i> <strong>Instructions:</strong> This exam covers exponents, algebraic identities, variable isolation, and quadratic equations. No calculators allowed.</div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+    <div class="sidebar">
+        <h3><i class="fas fa-compass"></i> Question Navigation</h3>
+        <div class="question-nav" id="question-nav"></div>
+        <div class="exam-controls">
+            <button class="control-btn submit-btn" id="submit-exam"><i class="fas fa-flag-checkered"></i> Submit Exam</button>
+            <button class="control-btn download-btn" id="download-results" style="display: none;"><i class="fas fa-trophy"></i> Download Results</button>
+        </div>
+        <div class="results-panel">
+            <h4><i class="fas fa-chart-line"></i> Challenge Progress</h4>
+            <div class="start-time"><i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span></div>
+            <div class="progress-bar"><div class="progress" id="exam-progress"></div></div>
+            <div class="score-display"><i class="fas fa-crown"></i> Score: <span id="current-score">0</span>/20</div>
+            <p id="score-message">Complete the challenge to see your score</p>
+        </div>
+    </div>
+    <div class="footer"><p>© Algebra Mastery Challenge | Designed by Dr. Ashraf Elsaqa</p></div>
+</div>
+
+<script>
+    // 20 questions covering exponents, identities, isolation, quadratics
+    const examQuestions = [
+        { // 1: exponents
+            id: 1,
+            question: `Simplify: <span class="math-format">(x<sup>3</sup>)<sup>4</sup> ÷ x<sup>5</sup></span> <span class="difficulty-badge">Easy</span>`,
+            options: ["x<sup>7</sup>", "x<sup>12</sup>", "x<sup>8</sup>", "x<sup>5</sup>"],
+            correct: 0,
+            explanation: "(x<sup>3</sup>)<sup>4</sup> = x<sup>12</sup>. Then x<sup>12</sup> ÷ x<sup>5</sup> = x<sup>12-5</sup> = x<sup>7</sup>."
+        },
+        { // 2: exponents
+            id: 2,
+            question: `Solve for <i>x</i>: <span class="math-format">2<sup>x+1</sup> = 32</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["3", "4", "5", "6"],
+            correct: 1,
+            explanation: "32 = 2<sup>5</sup>, so x+1 = 5 ⇒ x = 4."
+        },
+        { // 3: identity (a+b)^2
+            id: 3,
+            question: `Expand: <span class="math-format">(a + b)<sup>2</sup></span> <span class="difficulty-badge">Easy</span>`,
+            options: ["a<sup>2</sup> + b<sup>2</sup>", "a<sup>2</sup> + 2ab + b<sup>2</sup>", "a<sup>2</sup> - 2ab + b<sup>2</sup>", "2a + 2b"],
+            correct: 1,
+            explanation: "(a+b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup> (perfect square trinomial)."
+        },
+        { // 4: identity difference of squares
+            id: 4,
+            question: `Factor: <span class="math-format">x<sup>2</sup> - 25</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["(x-5)<sup>2</sup>", "(x+5)(x-5)", "(x+25)(x-1)", "(x-5)(x-5)"],
+            correct: 1,
+            explanation: "Difference of squares: x<sup>2</sup> - 5<sup>2</sup> = (x+5)(x-5)."
+        },
+        { // 5: isolation
+            id: 5,
+            question: `Solve for <i>x</i>: <span class="math-format">2x + 3 = 11</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["4", "5", "6", "7"],
+            correct: 0,
+            explanation: "2x = 8 ⇒ x = 4."
+        },
+        { // 6: isolation with parentheses
+            id: 6,
+            question: `Solve for <i>x</i>: <span class="math-format">3(x - 2) = 12</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["2", "4", "6", "8"],
+            correct: 2,
+            explanation: "Divide by 3: x-2 = 4 ⇒ x = 6."
+        },
+        { // 7: quadratic factoring
+            id: 7,
+            question: `Solve: <span class="math-format">x<sup>2</sup> - 4x - 5 = 0</span> <span class="difficulty-badge">Medium</span>`,
+            options: ["5, -1", "-5, 1", "5, 1", "-5, -1"],
+            correct: 0,
+            explanation: "(x-5)(x+1)=0 ⇒ x = 5 or x = -1."
+        },
+        { // 8: quadratic sum of roots
+            id: 8,
+            question: `Find the sum of the roots of <span class="math-format">2x<sup>2</sup> - 6x + 1 = 0</span> <span class="difficulty-badge">Medium</span>`,
+            options: ["3", "-3", "6", "-6"],
+            correct: 0,
+            explanation: "Sum = -b/a = -(-6)/2 = 3."
+        },
+        { // 9: exponents
+            id: 9,
+            question: `Simplify: <span class="math-format">(2<sup>3</sup> × 2<sup>5</sup>) ÷ 2<sup>4</sup></span> <span class="difficulty-badge">Easy</span>`,
+            options: ["2<sup>4</sup>", "2<sup>8</sup>", "2<sup>12</sup>", "2<sup>2</sup>"],
+            correct: 0,
+            explanation: "2<sup>3+5</sup> = 2<sup>8</sup>; 2<sup>8</sup> ÷ 2<sup>4</sup> = 2<sup>4</sup>."
+        },
+        { // 10: identity difference of squares
+            id: 10,
+            question: `Factor: <span class="math-format">x<sup>2</sup> - 9</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["(x-3)<sup>2</sup>", "(x+3)(x-3)", "(x-9)(x+1)", "(x+9)(x-1)"],
+            correct: 1,
+            explanation: "x<sup>2</sup> - 3<sup>2</sup> = (x+3)(x-3)."
+        },
+        { // 11: isolation (fraction)
+            id: 11,
+            question: `Solve for <i>x</i>: <span class="math-format">x/2 + 3 = 7</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["6", "8", "10", "12"],
+            correct: 1,
+            explanation: "x/2 = 4 ⇒ x = 8."
+        },
+        { // 12: quadratic discriminant
+            id: 12,
+            question: `What is the discriminant of <span class="math-format">x<sup>2</sup> + 4x + 4 = 0</span>? <span class="difficulty-badge">Medium</span>`,
+            options: ["0", "16", "8", "4"],
+            correct: 0,
+            explanation: "Δ = b<sup>2</sup> - 4ac = 16 - 16 = 0."
+        },
+        { // 13: exponents
+            id: 13,
+            question: `If <span class="math-format">3<sup>x</sup> = 27</span>, then <span class="math-format">3<sup>2x</sup> = ?</span> <span class="difficulty-badge">Medium</span>`,
+            options: ["81", "729", "9", "243"],
+            correct: 1,
+            explanation: "3<sup>x</sup> = 27 = 3<sup>3</sup> ⇒ x=3. Then 3<sup>2x</sup> = 3<sup>6</sup> = 729."
+        },
+        { // 14: identity expansion
+            id: 14,
+            question: `Expand: <span class="math-format">(x-2)(x+3)</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["x<sup>2</sup> + x - 6", "x<sup>2</sup> - x - 6", "x<sup>2</sup> + 5x - 6", "x<sup>2</sup> - 5x + 6"],
+            correct: 0,
+            explanation: "(x-2)(x+3) = x<sup>2</sup> + 3x - 2x - 6 = x<sup>2</sup> + x - 6."
+        },
+        { // 15: isolation (linear)
+            id: 15,
+            question: `Solve: <span class="math-format">5x - 7 = 3x + 9</span> <span class="difficulty-badge">Medium</span>`,
+            options: ["4", "6", "8", "10"],
+            correct: 2,
+            explanation: "5x - 3x = 9 + 7 ⇒ 2x = 16 ⇒ x = 8."
+        },
+        { // 16: quadratic product of roots
+            id: 16,
+            question: `Find the product of the roots of <span class="math-format">x<sup>2</sup> + 5x + 6 = 0</span> <span class="difficulty-badge">Medium</span>`,
+            options: ["6", "5", "-5", "-6"],
+            correct: 0,
+            explanation: "Product = c/a = 6/1 = 6."
+        },
+        { // 17: exponents with variables
+            id: 17,
+            question: `Simplify: <span class="math-format">(x<sup>2</sup> y<sup>3</sup>)<sup>4</sup></span> <span class="difficulty-badge">Medium</span>`,
+            options: ["x<sup>6</sup> y<sup>7</sup>", "x<sup>8</sup> y<sup>12</sup>", "x<sup>8</sup> y<sup>7</sup>", "x<sup>6</sup> y<sup>12</sup>"],
+            correct: 1,
+            explanation: "Multiply exponents: (x<sup>2</sup>)<sup>4</sup> = x<sup>8</sup>, (y<sup>3</sup>)<sup>4</sup> = y<sup>12</sup> ⇒ x<sup>8</sup>y<sup>12</sup>."
+        },
+        { // 18: identity (difference of squares simplification)
+            id: 18,
+            question: `Simplify: <span class="math-format">(x+1)<sup>2</sup> - (x-1)<sup>2</sup></span> <span class="difficulty-badge">Challenging</span>`,
+            options: ["4x", "2x", "2x<sup>2</sup>+2", "0"],
+            correct: 0,
+            explanation: "(x<sup>2</sup>+2x+1) - (x<sup>2</sup>-2x+1) = 4x."
+        },
+        { // 19: isolation with fractions
+            id: 19,
+            question: `Solve for <i>x</i>: <span class="math-format">1/x + 1/2 = 1</span> <span class="difficulty-badge">Medium</span>`,
+            options: ["2", "1", "1/2", "3"],
+            correct: 0,
+            explanation: "1/x = 1 - 1/2 = 1/2 ⇒ x = 2."
+        },
+        { // 20: quadratic roots
+            id: 20,
+            question: `Find the roots of <span class="math-format">x<sup>2</sup> - 2x - 3 = 0</span> <span class="difficulty-badge">Easy</span>`,
+            options: ["3, -1", "-3, 1", "3, 1", "-3, -1"],
+            correct: 0,
+            explanation: "(x-3)(x+1)=0 ⇒ x = 3 or x = -1."
+        }
+    ];
+
+    let userAnswers = new Array(examQuestions.length).fill(null);
+    let examStarted = false;
+    let timeRemaining = 60 * 60;
+    let timerInterval;
+    let currentQuestionIndex = 0;
+    let examSubmitted = false;
+    let examStartTime = null;
+
+    const timerDisplay = document.getElementById('time-display');
+    const timerContainer = document.getElementById('timer');
+    const questionsContainer = document.getElementById('questions-container');
+    const questionNav = document.getElementById('question-nav');
+    const answeredCount = document.getElementById('answered-count');
+    const examProgress = document.getElementById('exam-progress');
+    const currentScore = document.getElementById('current-score');
+    const scoreMessage = document.getElementById('score-message');
+    const submitExamBtn = document.getElementById('submit-exam');
+    const downloadResultsBtn = document.getElementById('download-results');
+    const startTimeText = document.getElementById('start-time-text');
+
+    function initExam() {
+        recordStartTime();
+        renderQuestions();
+        renderNavigation();
+        updateProgress();
+        startTimer();
+        submitExamBtn.addEventListener('click', submitExam);
+        downloadResultsBtn.addEventListener('click', downloadResults);
+    }
+
+    function recordStartTime() {
+        const stored = localStorage.getItem('algebra_mastery_start');
+        if (stored) examStartTime = new Date(stored);
+        else { examStartTime = new Date(); localStorage.setItem('algebra_mastery_start', examStartTime.toISOString()); }
+        startTimeText.textContent = examStartTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div'); qDiv.className = 'question'; qDiv.id = `question-${idx}`;
+            let optsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                const selected = userAnswers[idx] === optIdx ? 'selected' : '';
+                optsHtml += `<div class="option ${selected}" data-question="${idx}" data-option="${optIdx}">${String.fromCharCode(65+optIdx)}. <span class="math-format">${opt}</span></div>`;
+            });
+            qDiv.innerHTML = `<div class="question-header"><span class="question-number">${q.id}</span><strong>Challenge ${q.id}</strong></div><div class="question-text math-format">${q.question}</div><div class="options">${optsHtml}</div>`;
+            questionsContainer.appendChild(qDiv);
+        });
+        document.querySelectorAll('.option').forEach(opt => opt.addEventListener('click', handleOptionClick));
+        showQuestion(0);
+    }
+
+    function renderNavigation() {
+        questionNav.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const btn = document.createElement('button'); btn.className = 'nav-btn';
+            if (idx === currentQuestionIndex) btn.classList.add('active');
+            if (userAnswers[idx] !== null) btn.classList.add('answered');
+            btn.textContent = q.id;
+            btn.addEventListener('click', () => showQuestion(idx));
+            questionNav.appendChild(btn);
+        });
+    }
+
+    function showQuestion(idx) {
+        document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+        document.getElementById(`question-${idx}`).style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        currentQuestionIndex = idx;
+    }
+
+    function handleOptionClick(e) {
+        if (examSubmitted) return;
+        const qIdx = parseInt(e.target.dataset.question);
+        const optIdx = parseInt(e.target.dataset.option);
+        userAnswers[qIdx] = optIdx;
+        const qDiv = document.getElementById(`question-${qIdx}`);
+        qDiv.querySelectorAll('.option').forEach((opt, i) => opt.classList.toggle('selected', i === optIdx));
+        document.querySelectorAll('.nav-btn')[qIdx].classList.add('answered');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const total = examQuestions.length;
+        answeredCount.textContent = `${answered}/${total} answered`;
+        examProgress.style.width = `${(answered/total)*100}%`;
+        if (examSubmitted) {
+            let score = userAnswers.reduce((acc, ans, i) => acc + (ans === examQuestions[i].correct ? 1 : 0), 0);
+            currentScore.textContent = score;
+            const pct = ((score/total)*100).toFixed(1);
+            let msg = `You scored ${score}/${total} (${pct}%). `;
+            if (pct >= 90) msg += "👑 EXCELLENT: Algebra mastery achieved!";
+            else if (pct >= 80) msg += "⚔️ VERY GOOD: Strong command of algebraic concepts.";
+            else if (pct >= 70) msg += "🛡️ GOOD: Keep practicing to sharpen your skills.";
+            else if (pct >= 60) msg += "🏰 SATISFACTORY: Review the explanations to improve.";
+            else msg += "📚 NEEDS PRACTICE: Review exponents, identities, isolation, and quadratics.";
+            scoreMessage.innerHTML = msg;
+            downloadResultsBtn.style.display = 'block';
+        }
+    }
+
+    function startTimer() {
+        if (examStarted) return;
+        examStarted = true;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+            if (timeRemaining <= 0) { clearInterval(timerInterval); submitExam(); }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const m = Math.floor(timeRemaining/60);
+        const s = timeRemaining%60;
+        timerDisplay.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+        timerContainer.classList.remove('warning','danger');
+        if (timeRemaining < 20*60) timerContainer.classList.add('warning');
+        if (timeRemaining < 10*60) timerContainer.classList.add('danger');
+    }
+
+    function submitExam() {
+        if (examSubmitted) return;
+        clearInterval(timerInterval);
+        examSubmitted = true;
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.getElementById(`question-${idx}`);
+            const opts = qDiv.querySelectorAll('.option');
+            opts.forEach((opt, optIdx) => {
+                if (optIdx === q.correct) opt.classList.add('correct');
+                else if (userAnswers[idx] === optIdx && userAnswers[idx] !== q.correct) opt.classList.add('incorrect');
+            });
+            const expl = document.createElement('div');
+            expl.className = 'explanation';
+            expl.style.cssText = 'margin-top:15px;padding:12px;background:#f8f9fa;border-radius:8px;font-size:0.95rem';
+            expl.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> <span class="math-format">${q.explanation}</span>`;
+            qDiv.appendChild(expl);
+        });
+        updateProgress();
+        submitExamBtn.disabled = true;
+        submitExamBtn.innerHTML = '<i class="fas fa-crown"></i> Exam Submitted';
+        submitExamBtn.style.background = 'linear-gradient(to right, #8B0000, #B22222)';
+        window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function downloadResults() {
+        if (!examSubmitted) return;
+        let score = userAnswers.reduce((acc, ans, i) => acc + (ans === examQuestions[i].correct ? 1 : 0), 0);
+        const end = new Date();
+        const taken = 3600 - timeRemaining;
+        const minutes = Math.floor(taken/60), seconds = taken%60;
+        let content = `ALGEBRA MASTERY CHALLENGE - Dr. Ashraf Elsaqa\n===================================================\n\n`;
+        content += `Started: ${examStartTime.toLocaleString()}\nCompleted: ${end.toLocaleString()}\nTime taken: ${minutes} min ${seconds} sec\n\n`;
+        content += `FINAL SCORE: ${score}/${examQuestions.length} (${((score/examQuestions.length)*100).toFixed(1)}%)\n\n`;
+        content += `ANSWER DETAILS:\n================\n\n`;
+        examQuestions.forEach((q, i) => {
+            content += `Q${q.id}: ${q.question.replace(/<[^>]*>/g, '')}\n`;
+            content += `Your answer: ${userAnswers[i] !== null ? q.options[userAnswers[i]].replace(/<[^>]*>/g, '') : 'Not answered'}\n`;
+            content += `Correct answer: ${q.options[q.correct].replace(/<[^>]*>/g, '')}\n`;
+            content += `Status: ${userAnswers[i] === q.correct ? '✓ CORRECT' : '✗ INCORRECT'}\n`;
+            content += `Explanation: ${q.explanation.replace(/<[^>]*>/g, '')}\n---\n\n`;
+        });
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Algebra_Mastery_Results_${end.toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', initExam);
+</script>
+</body>
+</html>
